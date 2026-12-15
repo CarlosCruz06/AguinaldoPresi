@@ -1,0 +1,229 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #e5e7eb;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+}
+
+.aplicacion {
+  padding: 25px;
+}
+
+.controles {
+  max-width: 1200px;
+  margin: 0 auto 25px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.controles h1 {
+  margin-bottom: 15px;
+  font-size: 23px;
+}
+
+.controles input {
+  padding: 10px;
+}
+
+.acciones {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.acciones button {
+  border: none;
+  padding: 10px 18px;
+  background: #263449;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.acciones button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.acciones .imprimir {
+  background: #15803d;
+}
+
+.hoja {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 760px;
+  margin: auto;
+  background: white;
+  padding: 35px 25px;
+  box-shadow: 0 2px 12px #0002;
+  display: flex;
+  flex-direction: column;
+}
+
+.encabezado-documento {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.titulo-institucional {
+  text-align: center;
+  margin-bottom: 55px;
+  padding-top: 0;
+}
+
+.titulo-institucional h3 {
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.informacion {
+  font-size: 9px;
+  line-height: 1.7;
+  font-weight: bold;
+}
+
+.numero-pagina {
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+.tabla-nomina {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.tabla-nomina th {
+  border: 1px solid #222;
+  text-align: center;
+  vertical-align: middle;
+  padding: 5px 2px;
+  font-size: 8px;
+  line-height: 1.2;
+  background: white;
+  color: black;
+  overflow-wrap: anywhere;
+}
+
+.tabla-nomina td {
+  text-align: center;
+  vertical-align: middle;
+  font-size: 8px;
+  font-weight: bold;
+  padding: 8px 2px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  border: none;
+  height: 72px;
+}
+
+.tabla-nomina tbody tr {
+  border-bottom: none;
+}
+
+.tabla-nomina tbody tr.fila-vacia td {
+  height: 72px;
+}
+
+.tabla-nomina th:nth-child(1) { width: 4%; }
+.tabla-nomina th:nth-child(2) { width: 15%; }
+.tabla-nomina th:nth-child(3) { width: 10%; }
+.tabla-nomina th:nth-child(4) { width: 9%; }
+.tabla-nomina th:nth-child(5) { width: 8%; }
+.tabla-nomina th:nth-child(6) { width: 6%; }
+.tabla-nomina th:nth-child(7) { width: 5%; }
+.tabla-nomina th:nth-child(8) { width: 8%; }
+.tabla-nomina th:nth-child(9),
+.tabla-nomina th:nth-child(10),
+.tabla-nomina th:nth-child(11),
+.tabla-nomina th:nth-child(12) {
+  width: 6%;
+}
+.tabla-nomina th:nth-child(13) { width: 8%; }
+.tabla-nomina th:nth-child(14) { width: 9%; }
+
+.firmas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  margin-top: auto;
+  padding-top: 35px;
+  gap: 10px;
+}
+
+.firmas strong {
+  font-size: 9px;
+  display: block;
+  margin-bottom: 35px;
+}
+
+.firmas p {
+  font-size: 8px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.mensaje {
+  max-width: 1100px;
+  margin: auto;
+  background: white;
+  padding: 60px 20px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+@media print {
+  @page {
+    size: letter landscape;
+    margin: 8mm;
+  }
+
+  body {
+    background: white;
+  }
+
+  .controles,
+  .mensaje {
+    display: none !important;
+  }
+
+  .aplicacion {
+    padding: 0;
+  }
+
+  .hoja {
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    height: 190mm;
+    padding: 8mm 5mm;
+    box-shadow: none;
+    margin: 0;
+    page-break-inside: avoid;
+  }
+
+  .tabla-nomina td {
+    height: 16mm;
+  }
+
+  .tabla-nomina tbody tr.fila-vacia td {
+    height: 16mm;
+  }
+
+  .firmas {
+    padding-top: 15mm;
+  }
+}
