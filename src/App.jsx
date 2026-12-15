@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import * as XLSX from "xlsx";
+import logoAyuntamiento from "./assets/logoayuntamiento.png";
 import "./App.css";
 
 const COLUMNAS = [
@@ -133,6 +134,13 @@ function App() {
         <div className="hoja" id="documento">
 
           <header className="encabezado-documento">
+
+            <div className="logo-ayuntamiento">
+              <img
+                src={logoAyuntamiento}
+                alt="Logo del Ayuntamiento de Cintalapa"
+              />
+            </div>
 
             <div className="titulo-institucional">
               <h3>
