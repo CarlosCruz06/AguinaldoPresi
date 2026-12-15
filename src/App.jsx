@@ -60,10 +60,14 @@ function App() {
           valores: Array.from(
             { length: 14 },
             (_, i) => fila[i + 2] ?? ""
-          )
+          ),
+          area: String(fila[1] ?? "").trim()
         }))
+        // Mostrar únicamente registros que tengan área en columna B
+        .filter(registro => registro.area !== "")
+        // Evitar registros completamente vacíos
         .filter(registro =>
-          registro.valores.some(v => v !== "")
+          registro.valores.some(v => String(v).trim() !== "")
         );
 
       setDatos(registros);
