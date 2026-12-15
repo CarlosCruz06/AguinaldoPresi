@@ -78,16 +78,48 @@ function App() {
     reader.readAsArrayBuffer(file);
   };
 
-  const totalPaginas = Math.ceil(
-    datos.length / PERSONAS_POR_PAGINA
-  );
 
-  const inicio = pagina * PERSONAS_POR_PAGINA;
+  // Agrupar empleados por área y generar páginas independientes
+  const paginas = Object.entries(
+    datos.reduce((grupos, registro) => {
+      const area = registro.area.trim();
 
-  const personas = datos.slice(
-    inicio,
-    inicio + PERSONAS_POR_PAGINA
-  );
+      if (!grupos[area]) {
+        grupos[area] = [];
+      }
+
+      grupos[area].push(registro);
+
+      return grupos;
+    }, {})
+  ).flatMap(([area, empleados]) => {
+
+    const totalPaginasArea = Math.ceil(
+      empleados.length / PERSONAS_POR_PAGINA
+    );
+
+    return Array.from(
+      { length: totalPaginasArea },
+      (_, index) => ({
+        area,
+        personas: empleados.slice(
+          index * PERSONAS_POR_PAGINA,
+          (index + 1) * PERSONAS_POR_PAGINA
+        ),
+        numeroPagina: index + 1,
+        totalPaginasArea
+      })
+    );
+  });
+
+  // Total de hojas de todas las áreas
+  const totalPaginas = paginas.length;
+
+  // Página que se está visualizando
+  const paginaActual = paginas[pagina];
+
+  const personas = paginaActual?.personas ?? [];
+
 
   const imprimir = () => {
     window.print();
@@ -117,7 +149,8 @@ function App() {
             </button>
 
             <span>
-              Página {pagina + 1} de {totalPaginas}
+              Área: {paginaActual?.area} |
+              Página {paginaActual?.numeroPagina} de {paginaActual?.totalPaginasArea}
             </span>
 
             <button
@@ -164,7 +197,7 @@ function App() {
 
               <p>
                 <b>ÁREA:</b>
-                {" "}CONTRATACIÓN DE ELEMENTOS PARA LA UNIDAD DE PROTECCIÓN CIVIL.
+                {" "}{paginaActual.area.toUpperCase()}.
               </p>
 
               <p>
@@ -174,7 +207,7 @@ function App() {
             </div>
 
             <div className="numero-pagina">
-              Página {pagina + 1} de {totalPaginas}
+              Página {paginaActual.numeroPagina} de {paginaActual.totalPaginasArea}
             </div>
 
           </header>
