@@ -78,6 +78,7 @@ body {
   text-align: center;
   margin-bottom: 55px;
   padding-top: 0;
+  margin-top: -40px;
 }
 
 .titulo-institucional h3 {
@@ -295,8 +296,8 @@ body {
     position: absolute;
     top: -15px;
     right: 150px;
-    width: 250px;
-    height: 250px;
+    width: 200px;
+    height: 200px;
   }
 
   .logo-ayuntamiento img {
