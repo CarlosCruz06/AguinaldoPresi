@@ -300,3 +300,34 @@ body {
     -webkit-print-color-adjust: exact;
   }
 }
+
+.espacio-firma {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 65px;
+  width: 100%;
+}
+
+.linea-firma {
+  width: 85%;
+  border-top: 1px solid #000;
+  margin-bottom: -5px;
+}
+
+.espacio-firma span {
+  font-size: 10px;
+  text-align: center;
+}
+
+@media print {
+  .espacio-firma {
+    min-height: 55px;
+  }
+
+  .linea-firma {
+    border-top: 1px solid #000;
+    width: 85%;
+  }
+}

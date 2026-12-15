@@ -190,7 +190,14 @@ function App() {
                 <tr key={persona.id}>
                   {persona.valores.map((valor, i) => (
                     <td key={i}>
-                      {valor}
+                      {i === 13 ? (
+                        <div className="espacio-firma">
+                          <div className="linea-firma"></div>
+                          <span>{valor}</span>
+                        </div>
+                      ) : (
+                        valor
+                      )}
                     </td>
                   ))}
                 </tr>
