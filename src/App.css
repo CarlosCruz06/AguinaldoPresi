@@ -187,15 +187,15 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   text-align: center;
-  margin-top: auto;
-  padding-top: 35px;
+  margin-top: 10px;
+  padding-top: 10px;
   gap: 10px;
 }
 
 .firmas strong {
   font-size: 9px;
   display: block;
-  margin-bottom: 35px;
+  margin-bottom: 15px;
 }
 
 .firmas p {
@@ -252,7 +252,14 @@ body {
   }
 
   .firmas {
-    padding-top: 15mm;
+    margin-top: 5px;
+    padding-top: 5mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .firmas strong {
+    margin-bottom: 15px;
   }
 }
 
