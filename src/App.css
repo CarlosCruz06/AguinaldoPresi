@@ -272,7 +272,7 @@ body {
 .logo-ayuntamiento {
   position: absolute;
   top: -40px;
-  right: 150px;
+  right: 50px;
   width: 250px;
   height: 250px;
   display: flex;
@@ -295,7 +295,7 @@ body {
   .logo-ayuntamiento {
     position: absolute;
     top: -15px;
-    right: 150px;
+    right: 50px;
     width: 200px;
     height: 200px;
   }
